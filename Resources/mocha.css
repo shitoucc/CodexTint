@@ -1,0 +1,37 @@
+/* 回复可能位于侧轨的 conversation 容器内；仅对容器里的回复正文放行。 */
+/* 只限制可独立排版的文字块，含代码块的祖先保留原有尺寸与继承值。 */
+@layer codex-markdown-enhancer {
+@scope (:is(
+  [data-markdown-text-style="assistant-message"]:not(:is(aside, [role="complementary"]) *),
+  [data-thread-find-target="conversation"] [data-markdown-text-style="assistant-message"]:not([data-thread-find-target="conversation"] :is(aside, [role="complementary"]) *)
+):not(:is(nav, [data-user-message-bubble], [data-message-author-role="user"], [data-code-block], pre) *)) to (pre, [data-code-block], [data-code-block-source], [data-markdown-copy="code-block"], [data-markdown-copy="exclude"], [data-user-message-bubble], [role="toolbar"], button, [contenteditable="true"]) {
+  :is(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol):not(:has(pre, [data-code-block], [data-markdown-copy="code-block"], [data-wide-markdown-block])) {
+    max-inline-size: 76ch !important;
+  }
+  p:not(:has(pre, [data-code-block], [data-markdown-copy="code-block"])) {
+    line-height: 1.72 !important;
+  }
+  p + p { margin-block-start: .75em !important; }
+  h1 { font-size: 1.52em !important; color: {{h1}} !important; }
+  h2 { font-size: 1.32em !important; color: {{h2}} !important; }
+  h3 { font-size: 1.16em !important; color: {{h3}} !important; }
+  :is(h4, h5, h6) { font-size: 1.05em !important; color: {{h4}} !important; }
+  :is(strong, b) { color: {{bold}} !important; }
+  blockquote:not(:has(pre, [data-code-block], [data-markdown-copy="code-block"], [data-wide-markdown-block])) {
+    border-inline-start: 3px solid {{border}} !important;
+    padding-inline-start: .9em !important;
+    color: {{quote}} !important;
+  }
+  :is(code, [data-markdown-copy="inline-code"]) { color: {{code}} !important; }
+  blockquote:not(:has(pre, [data-code-block], [data-markdown-copy="code-block"], [data-wide-markdown-block]))::before {
+    background-color: {{border}} !important;
+  }
+  :is([data-file-reference], a[href^="file:///"], a[href^="/"]:not([href^="//"]), a[href^="codex://review"]) {
+    color: {{fileLink}} !important;
+  }
+  :is([data-file-reference], a[href^="file:///"], a[href^="/"]:not([href^="//"]), a[href^="codex://review"]) :is(span, strong, code, svg) {
+    color: {{fileLink}} !important;
+  }
+  li::marker { color: {{marker}} !important; }
+}
+}
