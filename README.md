@@ -9,14 +9,16 @@
   &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
-![同一段 Go 示例的着色对比。左侧为基础样式，右侧为淡紫色标题、蓝绿色加粗、桃色行内代码和蓝色文件链接。](docs/images/compare.png)
+![同一段 Go 示例的着色对比。左侧为基础样式，右侧为淡紫色标题、蓝绿色加粗、桃色行内代码和蓝色文件链接。](https://cdn.jsdelivr.net/gh/shitoucc/CodexTint@fa24e9a/docs/images/compare.png)
+
+[查看对比原图](https://github.com/shitoucc/CodexTint/blob/main/docs/images/compare.png) · [查看客户端原图](https://github.com/shitoucc/CodexTint/blob/main/docs/images/client.png)
 
 上图用同一段示例回复并排渲染。右侧应用了 CodexTint 的 [实际样式](Resources/mocha.css)，加粗用 Sapphire，行内代码用 Peach，文件链接用 Blue。代码块继续沿用 Codex 的语法高亮。
 
 ## 在菜单栏里调色
 
 <p align="center">
-  <img src="docs/images/client.png" width="460" alt="CodexTint 的 macOS 调色窗口，正在为加粗文字选择 Sapphire，顶部同步预览效果">
+  <img src="https://cdn.jsdelivr.net/gh/shitoucc/CodexTint@fa24e9a/docs/images/client.png" width="460" alt="CodexTint 的 macOS 调色窗口，正在为加粗文字选择 Sapphire，顶部同步预览效果">
 </p>
 
 从 **Catppuccin Mocha** 的 26 种颜色里，分别为各级标题、加粗、行内代码、文件链接、引用文字、引用边框和列表标记选色。窗口上方会即时预览，连接后当前对话也会同步更新。偏好自动保存在本机。
